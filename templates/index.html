@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chiacon AI Demo</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f6f8;
+padding:40px;
+}
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+textarea{
+width:100%;
+height:120px;
+}
+button{
+margin-top:10px;
+padding:10px 20px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+}
+#output{
+margin-top:20px;
+white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Chiacon AI Capability Demo</h1>
+
+<p>
+Chiacon enables businesses to leverage AI for automation,
+analytics and decision making.
+</p>
+
+<h3>Example AI Use Cases</h3>
+<ul>
+<li>Automated Reporting</li>
+<li>Predictive Analytics</li>
+<li>Process Automation</li>
+</ul>
+
+<h2>AI Use Case Generator</h2>
+
+<textarea id="problem"
+placeholder="Enter business problem"></textarea>
+
+<button onclick="generateAI()">
+Generate AI Solution
+</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+async function generateAI(){
+
+const problem =
+document.getElementById("problem").value;
+
+document.getElementById("output").innerText="Generating...";
+
+const res = await fetch("/generate",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({problem})
+});
+
+const data = await res.json();
+
+document.getElementById("output").innerText=data.result;
+}
+</script>
+
+</body>
+</html>
